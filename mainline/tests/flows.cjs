@@ -1,0 +1,137 @@
+const { chromium } = require('playwright'),
+  assert = require('node:assert/strict')
+;(async () => {
+  const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined })
+  try {
+    const errors = []
+    const p = await b.newPage({ viewport: { width: 360, height: 780 }, timezoneId: 'Asia/Shanghai', isMobile: true, hasTouch: true })
+    p.setDefaultTimeout(3000)
+    p.on('pageerror', (e) => errors.push(e.message))
+    await p.clock.install({ time: new Date('2026-12-16T10:01:00+08:00') })
+    await p.goto(require('url').pathToFileURL(require('path').resolve('web/index.html')).href)
+    let count = 0
+    const click = async (key) => {
+      await p
+        .locator('[data-a="' + key + '"]:visible')
+        .first()
+        .click()
+      count++
+    }
+    const fill = (id, v) => p.locator('#' + id).fill(v),
+      state = () => p.evaluate(() => JSON.parse(localStorage.mainline))
+    const day = async () => (await state()).days['2026-12-16']
+    const check = async () => assert.deepEqual(errors, [])
+    await click('start')
+    assert.equal((await day()).state, 'active')
+    await click('pause')
+    await fill('progress', '定位图 2')
+    await fill('resume', '看图注')
+    await click('breakSave')
+    await p.reload()
+    assert((await p.innerText('body')).includes('看图注'))
+    await click('start')
+    await click('stuck')
+    await click('breakSave')
+    await click('delay')
+    await click('later:15')
+    assert.equal((await day()).state, 'later')
+    await click('capture')
+    await fill('item', '<b>软件升级</b>')
+    await click('saveItem')
+    await click('inbox')
+    assert((await p.innerText('dialog')).includes('<b>软件升级</b>'))
+    await click('toggle:' + (await state()).inbox[0].id)
+    await click('close')
+    await click('busy')
+    await fill('from', '10:02')
+    await fill('to', '11:55')
+    await click('addBusy')
+    assert.equal((await day()).start, 840)
+    await click('finish')
+    await click('submit')
+    assert.equal((await day()).state, 'proof')
+    await fill('evidence', '测试笔记，图 2 的疑问已整理')
+    await click('submit')
+    assert.equal((await day()).state, 'done')
+    await click('review')
+    await click('journal')
+    await fill('lost', '12')
+    await click('saveJournal')
+    assert.equal((await day()).lost, 12)
+    await click('history')
+    await click('close')
+    await click('plan')
+    await click('editGoal')
+    await fill('week', '编程练习')
+    await click('saveGoal')
+    await click('idea')
+    await click('local')
+    await click('applyPlan')
+    assert.equal((await state()).steps.length, 4)
+    await click('idea')
+    await fill('proposal', '[{"title":"检验","first":"材料","proof":"报告","mins":20}]')
+    await click('parse')
+    await click('applyPlan')
+    assert.equal((await state()).steps[1].title, '检验')
+    await click('newTask')
+    await fill('title', '测试')
+    await fill('first', '测试第一步')
+    await fill('proof', '标准')
+    await click('saveTask:-1')
+    await click('edit:2')
+    await click('promote:2')
+    assert.equal((await state()).steps[0].title, '测试')
+    await p.evaluate(() =>
+      fromDevice(
+        'calendar',
+        'BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20261217T100000\nDTEND:20261217T110000\nEND:VEVENT\nEND:VCALENDAR',
+      ),
+    )
+    await click('useCalendar')
+    assert.equal((await state()).busy.length, 2)
+    await click('settings')
+    await click('schedule')
+    await p.check('#mute')
+    await click('saveSchedule')
+    assert.equal((await state()).prefs.mute, true)
+    await p.evaluate(() => fromDevice('restore', '{}'))
+    assert.equal((await state()).steps.length, 3)
+    await p.evaluate(() => fromDevice('restore', JSON.stringify(Engine.initial())))
+    await click('useBackup')
+    assert.equal((await state()).steps.length, 5)
+    await click('notify')
+    await click('close')
+    await click('start')
+    await click('capture')
+    await fill('item', '紧急材料')
+    await p.selectOption('#kind', '紧急处理')
+    await click('saveItem')
+    assert.equal((await day()).state, 'pause')
+    assert.equal((await day()).reason, '紧急事务')
+    await click('plan')
+    await click('idea')
+    const before = await state()
+    await fill('proposal', '[{"title":"bad","first":"","proof":""}]')
+    await click('parse')
+    assert.deepEqual(await state(), before)
+    await click('local')
+    await click('applyPlan')
+    assert.equal((await day()).task.id, before.steps[0].id)
+    assert.equal((await state()).steps[0].id, before.steps[0].id)
+    for (let width of [320, 400, 680]) {
+      await p.setViewportSize({ width, height: 720 })
+      for (let id of ['today', 'review', 'plan', 'settings']) {
+        await click(id)
+        assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth))
+      }
+    }
+    await check()
+    console.log(
+      'OK',
+      count,
+      'interactions / persistence, rescheduling, evidence, plan preview, calendar, recovery, three widths',
+    )
+  } finally {
+    await b.close()
+  }
+})()

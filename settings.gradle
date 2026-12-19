@@ -1,0 +1,7 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = 'EverydayTools'
+include ':daytrace', ':moonisle', ':restcue', ':daymark', ':dialogue', ':mainline', ':workout', ':printquote'

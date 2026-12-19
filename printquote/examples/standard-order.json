@@ -1,0 +1,12 @@
+{
+  "material_g": 100,
+  "material_yuan_per_kg": 36,
+  "material_loss_percent": 10,
+  "print_hours": 2,
+  "machine_yuan_per_hour": 1,
+  "power_w": 100,
+  "electricity_yuan_per_kwh": 0.60,
+  "labor_yuan": 0,
+  "other_yuan": 0,
+  "markup_percent": 20
+}

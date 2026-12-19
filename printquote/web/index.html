@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+  <title>PrintQuote · 3D 打印报价</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="#cf6239" d="M1 9 16 2 31 9 16 16Z"/><path fill="none" stroke="#292a25" stroke-width="3" d="m2 15 14 7 14-7M2 22l14 7 14-7"/></svg><span>PrintQuote</span></div>
+      <div class="top-actions"><span id="draft-status" class="draft" role="status"></span>
+        <button type="button" class="quiet-button" id="example"><span aria-hidden="true" class="reset-icon">↻</span>载入示例</button>
+      </div>
+    </div>
+  </header>
+  <main class="page" data-pane="parameters">
+    <h1>打印报价</h1>
+    <nav class="mobile-tabs" aria-label="报价工作区">
+      <button type="button" data-show="parameters" aria-pressed="true">订单参数</button>
+      <button type="button" data-show="results" aria-pressed="false">报价明细</button>
+    </nav>
+    <div class="workbench">
+      <section class="parameters panel" aria-labelledby="input-title">
+        <div class="panel-heading"><h2 id="input-title">订单参数</h2></div>
+        <form id="order" novalidate autocomplete="off"></form>
+      </section>
+      <div class="results">
+        <section class="receipt" aria-labelledby="regular-title">
+          <canvas id="filament" width="260" height="200" aria-hidden="true"></canvas>
+          <div class="receipt-top"><h2 id="regular-title">加价报价</h2></div>
+          <div class="price"><span class="currency">¥</span><output id="regular-price">—</output></div>
+          <div class="markup-note" id="markup-note"></div>
+          <div class="receipt-foot">
+            <div><span class="friend-label">成本价</span><strong class="friend-price">¥ <output id="friend-price">—</output></strong></div>
+            <button type="button" id="copy" class="copy-button"><i class="copy-icon" aria-hidden="true"></i>复制报价</button>
+          </div>
+        </section>
+        <section class="breakdown panel" aria-labelledby="cost-title">
+          <div class="panel-heading"><h2 id="cost-title">成本构成</h2><span class="money-unit">人民币 · 元</span></div>
+          <div class="composition">
+            <div class="ring" id="ring" role="img" aria-label="成本占比图">
+              <div class="ring-hole"><span>成本合计</span><strong id="total-cost">—</strong></div>
+            </div>
+            <ul class="legend" id="cost-list" aria-label="六项成本"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="mobile-total">
+      <div><span>加价报价</span><strong id="mobile-price">—</strong></div>
+      <button type="button" data-show="results">查看报价 <span aria-hidden="true">→</span></button>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" hidden><span></span><button type="button" id="undo" hidden>撤销</button></div>
+  <script id="example-data" type="application/json">{
+  "material_g": 100,
+  "material_yuan_per_kg": 36,
+  "material_loss_percent": 10,
+  "print_hours": 2,
+  "machine_yuan_per_hour": 1,
+  "power_w": 100,
+  "electricity_yuan_per_kwh": 0.60,
+  "labor_yuan": 0,
+  "other_yuan": 0,
+  "markup_percent": 20
+}</script>
+  <script src="vendor/big.js"></script>
+  <script src="pricing.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

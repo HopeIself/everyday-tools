@@ -1,0 +1,12 @@
+{
+  "currency": "CNY",
+  "material_cost": "3.60",
+  "material_loss_cost": "0.36",
+  "machine_cost": "2.00",
+  "electricity_cost": "0.12",
+  "labor_cost": "0.00",
+  "other_cost": "0.00",
+  "total_cost": "6.08",
+  "friend_price": "6.08",
+  "regular_price": "7.30"
+}

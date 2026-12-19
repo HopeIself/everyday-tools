@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">躺姿提醒</string>
+    <string name="lock_label">躺姿提醒 · 确认后息屏</string>
+    <string name="lock_reason">在提醒中点“确认并息屏”时，立即锁定屏幕。</string>
+    <string name="delay_value">%1$d 秒</string>
+    <string name="muted_app_count">免打扰应用 · 已选 %1$d 个</string>
+    <string name="similar_grips">你坐着和侧躺时，手机朝向几乎一样。如果选择询问，坐着以相同角度拿手机也会收到提醒。</string>
+    <style name="AppTheme" parent="PlatformTheme">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
+        <item name="android:windowBackground">@color/page</item>
+    </style>
+</resources>

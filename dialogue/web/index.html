@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>冲突训练器 · 语音练习台</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="curriculum.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>冲突训练器</span></div>
+      <nav class="tabs" aria-label="主导航">
+        <button type="button" id="tab-practice" aria-current="page">练习台</button>
+        <button type="button" id="tab-history">训练记录</button>
+      </nav>
+      <button class="help-button" id="help-open" aria-label="使用说明"><span aria-hidden="true">?</span><b>使用说明</b></button>
+    </div>
+  </header>
+
+  <main class="layout" id="view-practice">
+    <aside class="path-panel panel" aria-label="选择训练阶段">
+      <div class="side-title"><h2>训练路径</h2><span id="path-count"></span></div>
+      <div class="path-list" id="path-list"></div>
+      <div class="side-foot"><span class="small-bars" aria-hidden="true">▂▅▃▆</span><span id="side-progress"></span></div>
+    </aside>
+    <div class="practice-col">
+      <section class="scene-panel" aria-labelledby="scene-title">
+        <div class="scene-graphic" aria-hidden="true"><div class="sound-ring"></div><div class="sound-wave" id="sound-wave"></div></div>
+        <div class="scene-content">
+          <div class="scene-meta"><span class="on-air"><i></i>语音对练</span><span id="stage-meta"></span></div>
+          <h1 id="scene-title"></h1>
+          <p class="scene-quote" id="scene-quote"></p>
+          <div class="scene-actions"><span id="scene-role"></span><button id="change-scene" type="button"><span aria-hidden="true">⟳</span> 换个场景</button></div>
+        </div>
+      </section>
+
+      <section class="work-panel panel" aria-labelledby="prompt-title">
+        <div class="work-heading"><h2 id="prompt-title">我的对练提示词</h2><span class="session-code" id="session-code"></span></div>
+        <p class="situation" id="scene-context"></p>
+        <div class="goal-row"><i class="goal-icon" aria-hidden="true"></i><div><strong>这一轮练什么</strong><p id="scene-goal"></p></div></div>
+        <div class="tone-row"><strong id="tone-label">对练强度</strong><div class="segmented" id="tones" role="group" aria-labelledby="tone-label"></div></div>
+        <details class="prompt-details" id="prompt-details">
+          <summary>查看完整提示词<span class="chevron" aria-hidden="true"></span></summary>
+          <textarea id="prompt-text" rows="9" readonly aria-label="本轮完整提示词"></textarea>
+        </details>
+        <div class="primary-actions">
+          <button class="btn primary" id="copy-prompt"><i class="copy-icon" aria-hidden="true"></i><span id="copy-label">复制本轮提示词</span></button>
+          <button type="button" class="btn secondary" id="partner">双人练习</button>
+        </div>
+        <p class="hint" id="copy-status" role="status">独自练习时，可把提示词交给你选择的对话工具。双人练习无需联网。</p>
+      </section>
+
+      <section class="review-tile panel"><div><h2>本轮复盘</h2><p id="review-hint">说“复盘”结束对练，在这里留下结果。</p></div><div class="history-tools"><button class="btn secondary compact" id="review-open">填写复盘</button><button class="btn secondary compact" id="repeat-scene" hidden>再练本题</button><button class="btn secondary compact" id="next-level" hidden>练下一级</button></div></section>
+    </div>
+  </main>
+
+  <main class="history-wrap" id="view-history" hidden>
+    <div class="history-heading"><div class="overline">本机进度</div><h1>训练记录</h1></div>
+    <div class="stats" id="stats"></div>
+    <section class="panel history-panel"><div class="section-heading"><h2>最近练习</h2><span id="history-count"></span></div><div id="sessions-list"></div></section>
+  </main>
+
+  <dialog id="review-dialog" aria-labelledby="review-title">
+    <div class="dialog-inner">
+      <div class="dialog-heading"><div><div class="overline" id="review-meta"></div><h2 id="review-title">填写本轮复盘</h2></div><button type="button" class="close" data-close aria-label="关闭复盘">×</button></div>
+      <form id="review-form">
+        <details class="import-panel" id="import-panel">
+          <summary>从文字复盘填入<span class="chevron" aria-hidden="true"></span></summary>
+          <div class="import-body"><label for="report">粘贴包含本轮练习编号的五行记录</label><textarea id="report" rows="4" maxlength="10000" placeholder="练习编号、表现、底线、对方决定、下次练习"></textarea><button type="button" class="btn secondary compact" id="apply-report">识别并填入</button><p id="import-status" class="hint" role="status"></p></div>
+        </details>
+        <label for="r-skill">本级动作完成得怎么样</label><select id="r-skill" required></select>
+        <div class="form-grid">
+          <label>练前紧张感<select id="r-before"></select></label><label>练后紧张感<select id="r-after"></select></label>
+          <label>自己的底线<select id="r-boundary"></select></label><label>对方的决定<select id="r-decision"></select></label>
+        </div>
+        <label for="r-note">下次想练什么</label><textarea id="r-note" rows="2" maxlength="800" placeholder="可以留下一句自己下次想说的话"></textarea>
+        <button type="submit" class="btn primary full">保存复盘</button>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="partner-dialog" aria-labelledby="partner-title">
+    <div class="dialog-inner">
+      <div class="dialog-heading"><h2 id="partner-title">同伴角色卡</h2><button class="close" data-close aria-label="关闭角色卡">×</button></div>
+      <p id="partner-role"></p><p id="partner-rule"></p><h3>从这句话开始</h3><p id="partner-start"></p>
+      <p>轮流说四到六轮，结束后请练习者填写复盘。无需录音。</p>
+    </div>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-inner"><div class="dialog-heading"><div><div class="overline">使用说明</div><h2 id="help-title">如何开始语音对练</h2></div><button class="close" type="button" data-close aria-label="关闭使用说明">×</button></div>
+      <ol class="howto">
+        <li><strong>选练习，复制提示词</strong><p>选择阶段和对练强度。每一题都有单独的提示词和练习编号。</p></li>
+        <li><strong>发送后开启语音</strong><p>选择支持语音的对话工具，检查提示词后自行粘贴并发送。也可以点“双人练习”，把角色卡给同伴看。</p></li>
+        <li><strong>带回复盘</strong><p>说“复盘”后，把对话工具给出的五行记录复制回训练器，也可以手动填。若要重新取得文字版，在原对话发送“生成记录”。练习记录保存在当前设备上。</p></li>
+      </ol>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

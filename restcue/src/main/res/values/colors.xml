@@ -1,0 +1,28 @@
+<resources>
+    <color name="launcher_background">#3C3057</color>
+    <color name="mint_indicator">#AEE7CC</color>
+    <color name="hero_track">#766785</color>
+    <color name="page">#F7F6FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#211F30</color>
+    <color name="muted">#605E70</color>
+    <color name="line">#E5E2ED</color>
+    <color name="accent">#6145A0</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="soft">#EEE9FA</color>
+    <color name="lavender_tile">#EBE5FA</color>
+    <color name="lavender_ink">#403161</color>
+    <color name="lavender_muted">#624E85</color>
+    <color name="mint_tile">#E1EFEB</color>
+    <color name="mint_ink">#203E39</color>
+    <color name="mint_muted">#496961</color>
+    <color name="peach_tile">#FAEAE0</color>
+    <color name="peach_ink">#885134</color>
+    <color name="hero_ink">#FCF9FF</color>
+    <color name="hero_muted">#D6CCE9</color>
+    <color name="hero_button">#E1D5FF</color>
+    <color name="hero_button_ink">#302349</color>
+    <color name="hero_from">#292435</color>
+    <color name="hero_to">#47375D</color>
+    <color name="ripple">#22644B85</color>
+</resources>
